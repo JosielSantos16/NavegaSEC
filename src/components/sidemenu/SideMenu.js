@@ -1,5 +1,6 @@
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
+import { useAuth } from '../../contexts/AutoContext';
 import {
   Container,
   MenuList,
@@ -9,18 +10,40 @@ import {
   LogoutText,
 } from './sideMenuStyles';
 
-const MENU_ITEMS = [
+const MENU_ITEMS_CLIENTE = [
   { label: 'Página inicial', name: 'home' },
   { label: 'Solicitar passagem', name: 'solicitar-passagem' },
   { label: 'Buscar viagens', name: 'buscar-viagens' },
 ];
 
+const MENU_ITEMS_ATENDENTE = [
+  { label: 'Página inicial', name: 'home' },
+  { label: 'Confirmar passageiro', name: 'confirmacao' },
+  { label: 'Dashboard', name: 'dashboard' },
+  { label: 'Buscar viagens', name: 'buscar-viagens' },
+  { label: 'Buscar passageiro', name: 'confirmacao' },
+];
+
+const MENU_ITEMS_ADMINISTRADOR = [
+  { label: 'Página inicial', name: 'home' },
+  { label: 'Buscar empresa', name: 'buscar-empresa' },
+  { label: 'Buscar passageiro', name: 'passageiro-admin' },
+];
+
+function menuPorTipo(tipo) {
+  if (tipo === 'atendente') return MENU_ITEMS_ATENDENTE;
+  if (tipo === 'administrador') return MENU_ITEMS_ADMINISTRADOR;
+  return MENU_ITEMS_CLIENTE;
+}
+
 export default function SideMenu({ navigation, state }) {
+  const { usuario } = useAuth();
   const activeRouteName = state?.routeNames?.[state.index];
+
+  const menuItems = menuPorTipo(usuario?.tipo);
 
   function handleDeslogar() {
     navigation.closeDrawer();
-    
     navigation.getParent()?.reset({
       index: 0,
       routes: [{ name: 'index' }],
@@ -30,11 +53,11 @@ export default function SideMenu({ navigation, state }) {
   return (
     <Container>
       <MenuList>
-        {MENU_ITEMS.map((item) => {
+        {menuItems.map((item) => {
           const active = activeRouteName === item.name;
           return (
             <MenuItem
-              key={item.name}
+              key={item.label}
               active={active}
               onPress={() => navigation.navigate(item.name)}
             >

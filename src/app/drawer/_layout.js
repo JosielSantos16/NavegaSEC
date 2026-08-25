@@ -19,6 +19,18 @@ export default function DrawerLayout() {
           options={{ title: 'Solicitar Passagem' }}
         />
         <Drawer.Screen name="buscar-viagens" options={{ title: 'Buscar viagens' }} />
+        <Drawer.Screen
+          name="informacoes-viagem"
+          options={{ title: 'Informações', swipeEnabled: false }}
+        />
+        <Drawer.Screen name="dashboard" options={{ title: 'Dashboard' }} />
+        <Drawer.Screen name="confirmacao" options={{ title: 'Confirmação' }} />
+        <Drawer.Screen name="buscar-empresa" options={{ title: 'Buscar Empresa' }} />
+        <Drawer.Screen
+          name="informacoes-empresa"
+          options={{ title: 'Informações', swipeEnabled: false }}
+        />
+        <Drawer.Screen name="passageiro-admin" options={{ title: 'Passageiro' }} />
       </Drawer>
     </GestureHandlerRootView>
   );

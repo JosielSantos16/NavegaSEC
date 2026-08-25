@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Link, useRouter } from 'expo-router';
+import { useAuth } from '../../contexts/AutoContext';
 import {
   ScrollContainer,
   Header,
@@ -20,12 +21,19 @@ import {
 
 export default function Login() {
   const router = useRouter();
-  const [login, setLogin] = useState('');
+  const { login } = useAuth();
+  const [loginInput, setLoginInput] = useState('');
   const [senha, setSenha] = useState('');
   const [senhaVisivel, setSenhaVisivel] = useState(false);
 
-  function handleEntrar() {
-    console.log('Login:', login, 'Senha:', senha);
+  async function handleEntrar() {
+    console.log('Login:', loginInput, 'Senha:', senha);
+
+    await login({
+      id: '1',
+      nome: 'Usuário de teste',
+      tipo: 'administrador', 
+    });
 
     router.replace('/drawer/home');
   }
@@ -48,8 +56,8 @@ export default function Login() {
           <InputWrapper>
             <Input
               placeholder="E-mail ou C.P.F."
-              value={login}
-              onChangeText={setLogin}
+              value={loginInput}
+              onChangeText={setLoginInput}
               autoCapitalize="none"
               keyboardType="email-address"
             />
